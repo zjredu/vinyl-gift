@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Un mensaje para ti</title>
 <style>
-  :root { --bg:#14110f; --fg:#f3ece2; --accent:#e0a458; }
+  :root { --bg:#14110f; --fg:#f3ece2; --accent:#e0a458; --label:#0a0a0a; }
   * { box-sizing:border-box; }
   body {
     margin:0; min-height:100vh; display:flex; flex-direction:column;
@@ -22,14 +22,16 @@
   }
   .vinyl::after {
     content:""; position:absolute; inset:34%; border-radius:50%;
-    background:#0a0a0a; box-shadow:inset 0 0 0 6px #ffffff14;
+    background:var(--label); box-shadow:inset 0 0 0 6px #0003;
   }
   .vinyl::before {
     content:""; position:absolute; inset:48.5%; border-radius:50%;
     background:var(--bg); z-index:2;
   }
+  .vinyl:focus-visible { outline:3px solid var(--fg); outline-offset:6px; }
   .spin { animation:spin 3s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation:none; } }
   h1 { font-size:1.5rem; margin:0; }
   p { margin:0; opacity:.8; }
 </style>
@@ -41,15 +43,16 @@
   <audio id="player" preload="metadata"></audio>
 
 <script>
-  // EDITA AQUÍ: un registro por vinilo.  "id": { title, audio, color }
+  // EDITA AQUÍ: un registro por vinilo.
+  // "id": { title, audio, color (disco), label (etiqueta central) }
   const RECORDS = {
-    "n4x7qa": { title: "Luz",               audio: "audio/s9q3mf.mp3", color: "#7b1e2b" },
-    "t8m2kd": { title: "Sergio",            audio: "audio/j5x2vb.mp3", color: "#12307a" },
-    "c5w9re": { title: "Zajir",             audio: "audio/y7c4hk.mp3", color: "#6a2c91" },
-    "h3y6pv": { title: "Fredo",             audio: "audio/d8p6an.mp3", color: "#f28c1b" },
-    "b7j4zs": { title: "Lu",                audio: "audio/g2z9te.mp3", color: "#f5f5f5" },
-    "f2k8ux": { title: "Gerardo",           audio: "audio/u3b7wr.mp3", color: "#2e8b57" },
-    "v6d3gn": { title: "Invitado Especial", audio: "audio/x6n5qj.mp3", color: "#f06fa8" }
+    "n4x7qa": { title: "Luz",               audio: "audio/s9q3mf.mp3", color: "#7b1e2b", label: "#f5f5f5" },
+    "t8m2kd": { title: "Sergio",            audio: "audio/j5x2vb.mp3", color: "#12307a", label: "#0a0a0a" },
+    "c5w9re": { title: "Zajir",             audio: "audio/y7c4hk.mp3", color: "#6a2c91", label: "#0a0a0a" },
+    "h3y6pv": { title: "Fredo",             audio: "audio/d8p6an.mp3", color: "#f28c1b", label: "#f5f5f5" },
+    "b7j4zs": { title: "Lu",                audio: "audio/g2z9te.mp3", color: "#f5f5f5", label: "#0a0a0a" },
+    "f2k8ux": { title: "Gerardo",           audio: "audio/u3b7wr.mp3", color: "#2e8b57", label: "#f5f5f5" },
+    "v6d3gn": { title: "Invitado Espacial", audio: "audio/x6n5qj.mp3", color: "#f06fa8", label: "#0a0a0a" }
   };
 
   const id = new URLSearchParams(location.search).get("r");
@@ -67,6 +70,7 @@
     document.title = rec.title;
     title.textContent = rec.title;
     document.documentElement.style.setProperty("--accent", rec.color);
+    document.documentElement.style.setProperty("--label", rec.label || "#0a0a0a");
     player.src = rec.audio;
     disc.addEventListener("click", () => {
       player.paused ? player.play() : player.pause();
