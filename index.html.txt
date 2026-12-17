@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A message for you</title>
+<style>
+  :root { --bg:#14110f; --fg:#f3ece2; --accent:#e0a458; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:24px; padding:24px;
+    background:var(--bg); color:var(--fg); font-family:Georgia,serif; text-align:center;
+  }
+  .vinyl {
+    width:min(70vw,320px); aspect-ratio:1; border-radius:50%; border:0;
+    cursor:pointer; position:relative; box-shadow:0 10px 40px #000a;
+    background:
+      conic-gradient(transparent 0 40deg, #ffffff22 50deg, transparent 60deg 220deg, #ffffff22 230deg, transparent 240deg),
+      repeating-radial-gradient(circle at center, #111 0 3px, #1c1c1c 3px 6px);
+  }
+  .vinyl::after {
+    content:""; position:absolute; inset:34%; border-radius:50%;
+    background:var(--accent); box-shadow:inset 0 0 0 6px #0003;
+  }
+  .vinyl::before {
+    content:""; position:absolute; inset:48.5%; border-radius:50%;
+    background:var(--bg); z-index:2;
+  }
+  .spin { animation:spin 3s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  h1 { font-size:1.5rem; margin:0; }
+  p { margin:0; opacity:.8; }
+</style>
+</head>
+<body>
+  <h1 id="title">Loading…</h1>
+  <button class="vinyl" id="disc" aria-label="Play message"></button>
+  <p id="hint">Tap the record to play</p>
+  <audio id="player" preload="metadata"></audio>
+
+<script>
+  // EDIT HERE: one entry per vinyl.  "random-id": { title, audio file }
+  const RECORDS = {
+    "k8x2q9": { title: "Side A: For Mom",  audio: "audio/a7f3k2.mp3" },
+    "r4t7y1": { title: "Side B: For Dad",  audio: "audio/m2p9x1.mp3" },
+    "z6c3v8": { title: "Side C: For Sis",  audio: "audio/q5w8z4.mp3" }
+  };
+
+  const id = new URLSearchParams(location.search).get("r");
+  const rec = RECORDS[id];
+  const disc = document.getElementById("disc");
+  const player = document.getElementById("player");
+  const title = document.getElementById("title");
+  const hint = document.getElementById("hint");
+
+  if (!rec) {
+    title.textContent = "Record not found";
+    disc.hidden = true;
+    hint.textContent = "Check the link and try again.";
+  } else {
+    document.title = rec.title;
+    title.textContent = rec.title;
+    player.src = rec.audio;
+    disc.addEventListener("click", () => {
+      player.paused ? player.play() : player.pause();
+    });
+    player.addEventListener("play", () => {
+      disc.classList.add("spin"); hint.textContent = "Playing…";
+    });
+    player.addEventListener("pause", () => {
+      disc.classList.remove("spin"); hint.textContent = "Tap the record to play";
+    });
+    player.addEventListener("ended", () => {
+      disc.classList.remove("spin"); hint.textContent = "Tap to play again";
+    });
+  }
+</script>
+</body>
+</html>
