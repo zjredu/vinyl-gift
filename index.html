@@ -15,13 +15,14 @@
   .vinyl {
     width:min(70vw,320px); aspect-ratio:1; border-radius:50%; border:0;
     cursor:pointer; position:relative; box-shadow:0 10px 40px #000a;
-    background:
-      conic-gradient(transparent 0 40deg, #ffffff22 50deg, transparent 60deg 220deg, #ffffff22 230deg, transparent 240deg),
-      repeating-radial-gradient(circle at center, #111 0 3px, #1c1c1c 3px 6px);
+    background-color:var(--accent);
+    background-image:
+      conic-gradient(transparent 0 40deg, #ffffff44 50deg, transparent 60deg 220deg, #ffffff44 230deg, transparent 240deg),
+      repeating-radial-gradient(circle at center, transparent 0 3px, #00000026 3px 6px);
   }
   .vinyl::after {
     content:""; position:absolute; inset:34%; border-radius:50%;
-    background:var(--accent); box-shadow:inset 0 0 0 6px #0003;
+    background:#0a0a0a; box-shadow:inset 0 0 0 6px #ffffff14;
   }
   .vinyl::before {
     content:""; position:absolute; inset:48.5%; border-radius:50%;
